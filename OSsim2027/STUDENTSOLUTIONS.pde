@@ -28,7 +28,7 @@ void setupVariablePartitions() {
 Partition firstFit(int size) {
   for (int i = 1; i < os.partitionTable.size(); i++) {
     Partition p = os.partitionTable.get(i);
-    if (p.isFree && p.size >= os.active.processSize) {
+    if (p.isFree && p.size >= size) {
       return p;
     }
   }
