@@ -66,3 +66,17 @@ void splitPartition(Partition p, int size) {
   p.size = size;                              // p shrinks to what the program needs
   sim.addToLog("os> Split block at " + p.baseAddress + ": " + size + " used, " + restSize + " free at " + restBase);
 }
+
+
+// Phase 3: Marina Chatziefraimidou
+// Which placement rule to use with variable partitions: "FIRST" or "BEST"
+String fitRule = "FIRST";
+
+// Phase 3: Marina Chatziefraimidou
+// Finds a free block with the chosen rule. Returns null if nothing fits.
+Partition findFreePartition(int size) {
+  if (fitRule.equals("BEST")) {
+    return bestFit(size);
+  }
+  return firstFit(size);
+}

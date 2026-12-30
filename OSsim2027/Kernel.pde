@@ -105,17 +105,27 @@ public class MemoryManagerRoutine extends KernelRoutine {
   @Override
   public void execute() {
     Partition selectedPart = null;
-    
-    // 1. Search for a partition that is both FREE and LARGE ENOUGH 
-    for (int i = 1; i < os.partitionTable.size(); i++) {
-      Partition p = os.partitionTable.get(i);
-      
-      // Compare partition limit against the PCB's processSize 
-      if (p.isFree && p.size >= os.active.processSize) {
-        selectedPart = p;
-        break; 
+
+    // Phase 3: Marina Chatziefraimidou
+    if (os.partitionCount == -1) {
+      selectedPart = findFreePartition(os.active.processSize);
+      if (selectedPart != null) {
+        splitPartition(selectedPart, os.active.processSize);
+      }
+    } else {
+      // 1. Search for a partition that is both FREE and LARGE ENOUGH 
+      for (int i = 1; i < os.partitionTable.size(); i++) {
+        Partition p = os.partitionTable.get(i);
+        
+        // Compare partition limit against the PCB's processSize 
+        if (p.isFree && p.size >= os.active.processSize) {
+          selectedPart = p;
+          break; 
+        }
       }
     }
+    
+    
     // --- SUCCESS PATH ---
     if (selectedPart != null) {
       
