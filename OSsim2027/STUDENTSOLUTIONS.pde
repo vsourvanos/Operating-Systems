@@ -50,3 +50,19 @@ Partition bestFit(int size) {
   }
   return best;                                 // null if nothing fits
 }
+
+
+// Phase 3: Marina Chatziefraimidou
+// Split: cut a free block in two. The first piece gets exactly 'size' cells, the rest stays free.
+void splitPartition(Partition p, int size) {
+  if (p.size == size) {
+    return;                                   // exact fit: nothing to cut
+  }
+  int restBase = p.baseAddress + size;        // the rest starts right after the piece we give away
+  int restSize = p.size - size;               // what is left of the block
+  Partition rest = new Partition(restBase, restSize);   // a new Partition is free by default
+  int index = os.partitionTable.indexOf(p);   // where p sits in the table
+  os.partitionTable.add(index + 1, rest);     // put rest right after p
+  p.size = size;                              // p shrinks to what the program needs
+  sim.addToLog("os> Split block at " + p.baseAddress + ": " + size + " used, " + restSize + " free at " + restBase);
+}
