@@ -21,3 +21,16 @@ void setupVariablePartitions() {
 
   sim.addToLog("os> Variable partitions: kernel + one free block of " + freeSize + " cells.");
 }
+
+
+// Phase 3: Marina Chatziefraimidou
+// First Fit: the first free partition that is big enough, searching from the start of RAM
+Partition firstFit(int size) {
+  for (int i = 1; i < os.partitionTable.size(); i++) {
+    Partition p = os.partitionTable.get(i);
+    if (p.isFree && p.size >= os.active.processSize) {
+      return p;
+    }
+  }
+  return null;
+}
