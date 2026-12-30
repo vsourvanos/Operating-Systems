@@ -12,7 +12,7 @@ public void setup(){
   pc.installComponents();
   //setup the OS. arguments: Number of user partitions in RAM when we boot. If -1 variable partitions
   //You can adapt the kernel image according to the complexity of each kernel routine 
-  os = new OperatingSystem(6, "I*K*C*M***WA*SD*X");
+  os = new OperatingSystem(-1, "I*K*C*M***WA*SD*X");
   //Creating and adding to the kernel process.
   sim = new Simulator();
   setupRequests(); 
