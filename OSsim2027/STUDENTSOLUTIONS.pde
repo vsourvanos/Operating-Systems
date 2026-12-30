@@ -34,3 +34,19 @@ Partition firstFit(int size) {
   }
   return null;
 }
+
+
+// Phase 3: Marina Chatziefraimidou
+// Best Fit: the smallest free partition that is big enough (searches the whole table)
+Partition bestFit(int size) {
+  Partition best = null;                       // the best block found so far (none yet)
+  for (int i = 1; i < os.partitionTable.size(); i++) {
+    Partition p = os.partitionTable.get(i);
+    if (p.isFree && p.size >= size) {          // p fits
+      if (best == null || p.size < best.size) {              // p is better than the best so far
+        best = p;
+      }
+    }
+  }
+  return best;                                 // null if nothing fits
+}
