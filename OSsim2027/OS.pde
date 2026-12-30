@@ -147,7 +147,12 @@ public class OperatingSystem {
   
   public void boot() {
     // 1. Initialize partitions (One reserved for Kernel, others for Users)
-    setupFixedPartitions();
+    // Phase 3: Marina Chatziefraimidou
+    if (partitionCount == -1) {
+      setupVariablePartitions();
+    } else {
+      setupFixedPartitions();
+    }
     
     // 2. Load the kernel to memory
     for(int i=0; i<kernelCode.length(); i++){
