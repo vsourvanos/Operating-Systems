@@ -1,0 +1,334 @@
+=============== New Simulation ===============
+==============================================
+
+pc> Computer booting...
+pc> RAM checked. Total RAM available 240
+pc> HDD found. Looking for OS
+pc> Operating system found. Booting OS
+os> Variable partitions: kernel + one free block of 221 cells.
+os> Kernel Routine created for I
+os> Kernel Routine created for K
+os> Kernel Routine created for C
+os> Kernel Routine created for M
+os> Kernel Routine created for W
+os> Kernel Routine created for A
+os> Kernel Routine created for S
+os> Kernel Routine created for D
+os> Kernel Routine created for X
+os> Kernel Routine created for O
+os> Boot completed. Idle Process (PID 0) initialized.
+
+============== SIMULATION TIME 1 ==============
+pc> fetched I
+
+============== SIMULATION TIME 2 ==============
+pc> executed I
+os> System Idle
+
+============== SIMULATION TIME 3 ==============
+pc> fetched *
+
+============== SIMULATION TIME 4 ==============
+pc> executed *
+
+============== SIMULATION TIME 5 ==============
+pc> fetched K
+
+============== SIMULATION TIME 6 ==============
+pc> executed K
+os> Keyboard Routine executed. Request for: program1.exe
+os> Starting process creator
+os> Jumping to kernel space, address 3
+
+============== SIMULATION TIME 7 ==============
+pc> fetched *
+
+============== SIMULATION TIME 8 ==============
+pc> executed *
+
+============== SIMULATION TIME 9 ==============
+pc> fetched C
+
+============== SIMULATION TIME 10 ==============
+pc> executed C
+os> Created program1.exe (Size: 5)
+os> Starting the memory Manager
+os> Jumping to kernel space, address 5
+
+============== SIMULATION TIME 11 ==============
+pc> fetched *
+
+============== SIMULATION TIME 12 ==============
+pc> executed *
+
+============== SIMULATION TIME 13 ==============
+pc> fetched M
+
+============== SIMULATION TIME 14 ==============
+pc> executed M
+os> Split block at 19: 16 used, 205 free at 35
+os> Memory allocated. Using Partition at 19
+os> Starting Writer.
+os> Jumping to kernel space, address 7
+
+============== SIMULATION TIME 15 ==============
+pc> fetched *
+
+============== SIMULATION TIME 16 ==============
+pc> executed *
+
+============== SIMULATION TIME 17 ==============
+pc> fetched *
+
+============== SIMULATION TIME 18 ==============
+pc> executed *
+
+============== SIMULATION TIME 19 ==============
+pc> fetched *
+
+============== SIMULATION TIME 20 ==============
+pc> executed *
+
+============== SIMULATION TIME 21 ==============
+pc> fetched W
+
+============== SIMULATION TIME 22 ==============
+pc> executed W
+os> Loaded to RAM program1.exe
+os> Starting Admitter
+os> Jumping to kernel space, address 11
+
+============== SIMULATION TIME 23 ==============
+pc> fetched A
+
+============== SIMULATION TIME 24 ==============
+pc> executed A
+os> process 1 is admitted
+os> Process 1 admitted to Ready Queue.
+os> Starting scheduler
+os> Jumping to kernel space, address 12
+
+============== SIMULATION TIME 25 ==============
+pc> fetched *
+
+============== SIMULATION TIME 26 ==============
+pc> executed *
+
+============== SIMULATION TIME 27 ==============
+pc> fetched S
+
+============== SIMULATION TIME 28 ==============
+pc> executed S
+os> Scheduler selected process from ready queue (PID = 1)
+os> Starting dispatcher
+os> Jumping to kernel space, address 14
+
+============== SIMULATION TIME 29 ==============
+pc> fetched D
+
+============== SIMULATION TIME 30 ==============
+pc> executed D
+os> process 1 is running
+os> Dispatcher completed! Dispatched process with PID 1
+
+============== SIMULATION TIME 31 ==============
+pc> fetched *
+
+============== SIMULATION TIME 32 ==============
+pc> executed *
+
+============== SIMULATION TIME 33 ==============
+pc> fetched *
+
+============== SIMULATION TIME 34 ==============
+pc> executed *
+
+============== SIMULATION TIME 35 ==============
+pc> fetched *
+
+============== SIMULATION TIME 36 ==============
+pc> executed *
+
+============== SIMULATION TIME 37 ==============
+pc> fetched *
+
+============== SIMULATION TIME 38 ==============
+pc> executed *
+
+============== SIMULATION TIME 39 ==============
+pc> fetched *
+
+============== SIMULATION TIME 40 ==============
+pc> executed *
+
+============== SIMULATION TIME 41 ==============
+pc> fetched K
+
+============== SIMULATION TIME 42 ==============
+pc> executed K
+os> Keyboard Routine executed. Request for: program2.exe
+os> Starting process creator
+os> Jumping to kernel space, address 3
+
+============== SIMULATION TIME 43 ==============
+pc> fetched *
+
+============== SIMULATION TIME 44 ==============
+pc> executed *
+
+============== SIMULATION TIME 45 ==============
+pc> fetched C
+
+============== SIMULATION TIME 46 ==============
+pc> executed C
+os> Preempted PID 1 to handle keyboard.
+os> Created program2.exe (Size: 10)
+os> Starting the memory Manager
+os> Jumping to kernel space, address 5
+
+============== SIMULATION TIME 47 ==============
+pc> fetched *
+
+============== SIMULATION TIME 48 ==============
+pc> executed *
+
+============== SIMULATION TIME 49 ==============
+pc> fetched M
+
+============== SIMULATION TIME 50 ==============
+pc> executed M
+os> Split block at 35: 23 used, 182 free at 58
+os> Memory allocated. Using Partition at 35
+os> Starting Writer.
+os> Jumping to kernel space, address 7
+
+============== SIMULATION TIME 51 ==============
+pc> fetched *
+
+============== SIMULATION TIME 52 ==============
+pc> executed *
+
+============== SIMULATION TIME 53 ==============
+pc> fetched *
+
+============== SIMULATION TIME 54 ==============
+pc> executed *
+
+============== SIMULATION TIME 55 ==============
+pc> fetched *
+
+============== SIMULATION TIME 56 ==============
+pc> executed *
+
+============== SIMULATION TIME 57 ==============
+pc> fetched W
+
+============== SIMULATION TIME 58 ==============
+pc> executed W
+os> Loaded to RAM program2.exe
+os> Starting Admitter
+os> Jumping to kernel space, address 11
+
+============== SIMULATION TIME 59 ==============
+pc> fetched A
+
+============== SIMULATION TIME 60 ==============
+pc> executed A
+os> process 2 is admitted
+os> Process 2 admitted to Ready Queue.
+os> Starting scheduler
+os> Jumping to kernel space, address 12
+
+============== SIMULATION TIME 61 ==============
+pc> fetched *
+
+============== SIMULATION TIME 62 ==============
+pc> executed *
+
+============== SIMULATION TIME 63 ==============
+pc> fetched S
+
+============== SIMULATION TIME 64 ==============
+pc> executed S
+os> Scheduler selected suspended process (PID = 1)
+os> Starting dispatcher
+os> Jumping to kernel space, address 14
+
+============== SIMULATION TIME 65 ==============
+pc> fetched D
+
+============== SIMULATION TIME 66 ==============
+pc> executed D
+os> process 1 is running
+os> Dispatcher completed! Dispatched process with PID 1
+
+============== SIMULATION TIME 67 ==============
+pc> fetched *
+
+============== SIMULATION TIME 68 ==============
+pc> executed *
+
+============== SIMULATION TIME 69 ==============
+pc> fetched *
+
+============== SIMULATION TIME 70 ==============
+pc> executed *
+
+============== SIMULATION TIME 71 ==============
+pc> fetched *
+
+============== SIMULATION TIME 72 ==============
+pc> executed *
+
+============== SIMULATION TIME 73 ==============
+pc> fetched *
+
+============== SIMULATION TIME 74 ==============
+pc> executed *
+
+============== SIMULATION TIME 75 ==============
+pc> fetched $
+
+============== SIMULATION TIME 76 ==============
+pc> executed $
+os> process 1 is exiting
+os> Jumping to kernel space, address 15
+
+============== SIMULATION TIME 77 ==============
+pc> fetched *
+
+============== SIMULATION TIME 78 ==============
+pc> executed *
+
+============== SIMULATION TIME 79 ==============
+pc> fetched X
+
+============== SIMULATION TIME 80 ==============
+pc> executed X
+os> Process 1 deleted. Finish time = 80
+os> Starting scheduler
+os> Starting coalesce routine
+os> Jumping to kernel space, address 17
+
+============== SIMULATION TIME 81 ==============
+pc> fetched *
+
+============== SIMULATION TIME 82 ==============
+pc> executed *
+
+============== SIMULATION TIME 83 ==============
+pc> fetched O
+
+============== SIMULATION TIME 84 ==============
+pc> executed O
+os> Starting scheduler
+os> Jumping to kernel space, address 12
+
+============== SIMULATION TIME 85 ==============
+pc> fetched *
+
+============== SIMULATION TIME 86 ==============
+pc> executed *
+
+============== SIMULATION TIME 87 ==============
+pc> f
