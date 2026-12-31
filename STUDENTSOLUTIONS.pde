@@ -81,11 +81,16 @@ Partition findFreePartition(int size) {
   return firstFit(size);
 }
 // Phase 4: Vasileios
-public class CoalesceRoutine extends KernelRoutine {  // kernel routine that merges free blocks
-  CoalesceRoutine(char id) {                          // constructor: receives its letter ('O')
-    super(id);                                        // pass it to KernelRoutine
+// kernel routine that merges free blocks
+// constructor: receives its letter ('O')
+// pass it to KernelRoutine
+public class CoalesceRoutine extends KernelRoutine {  
+  CoalesceRoutine(char id) {                          
+    super(id);                                        
   }
-
+// only for variable partitions
+// position of the freed block
+// found it
   @Override
   public void execute() {
     if (os.partitionCount == -1) {                    
@@ -95,7 +100,9 @@ public class CoalesceRoutine extends KernelRoutine {  // kernel routine that mer
           i = k;                                      
         }
       }
-
+        // 1. RIGHT neighbor first
+        // absorb its cells
+        // delete the absorbed block
       if (i != -1) {
         // 
         if (i + 1 < os.partitionTable.size() && os.partitionTable.get(i + 1).isFree) {
@@ -104,6 +111,8 @@ public class CoalesceRoutine extends KernelRoutine {  // kernel routine that mer
           sim.addToLog("os> Coalesced with right neighbour");
         }
         // 2. LEFT neighbour second
+        // left absorbs ours
+        // delete our block
         if (i - 1 >= 0 && os.partitionTable.get(i - 1).isFree) {
           os.partitionTable.get(i - 1).size += os.partitionTable.get(i).size;
           os.partitionTable.remove(i);                
@@ -111,6 +120,7 @@ public class CoalesceRoutine extends KernelRoutine {  // kernel routine that mer
         }
       }
     }
+     // continue to the Scheduler
     sim.addToLog("os> Starting scheduler");
     os.jumpTo('S');                                  
   }
